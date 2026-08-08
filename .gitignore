@@ -33,3 +33,12 @@ coverage/
 test-results/
 playwright-report/
 blob-report/
+
+# Docs locales (résumés de session, non destinées au repo)
+docs-local/
+docs/workflow-frontend.md
+handoffs
+SAV
+
+# Claude Code local config
+.claude/
