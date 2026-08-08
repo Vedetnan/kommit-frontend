@@ -4,7 +4,7 @@ function Toast({ message, onClose }: { message: string; onClose?: () => void }) 
   return (
     <div
       role="status"
-      className="border-success-border bg-success-bg absolute top-4 right-4 left-4 flex items-center gap-4 rounded-[8px] border px-6 py-3 sm:top-[100px] sm:right-[100px] sm:left-auto sm:w-auto"
+      className="border-success-border bg-success-bg flex w-full items-center gap-4 rounded-[8px] border px-6 py-3 sm:w-auto"
     >
       <div className="flex items-center gap-2">
         <CircleCheck className="text-success-border size-6" />

@@ -12,19 +12,27 @@ export class AuthApiError extends Error {
 }
 
 async function authFetch(path: string, body?: unknown) {
-  const response = await fetch(`${API_URL}${path}`, {
-    method: body === undefined ? 'GET' : 'POST',
-    credentials: 'include',
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  })
+  try {
+    const response = await fetch(`${API_URL}${path}`, {
+      method: body === undefined ? 'GET' : 'POST',
+      credentials: 'include',
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
 
-  if (!response.ok) {
-    const apiError: ApiError = await response.json()
-    throw new AuthApiError(apiError)
+    if (!response.ok) {
+      const apiError: ApiError = await response.json()
+      throw new AuthApiError(apiError)
+    }
+
+    return await response.json()
+  } catch (error) {
+    if (error instanceof AuthApiError) throw error
+    throw new AuthApiError({
+      code: 'INTERNAL_ERROR',
+      message: 'Le serveur est injoignable. Réessaie.',
+    })
   }
-
-  return response.json()
 }
 
 export function signUp(values: { firstName: string; email: string; password: string }) {

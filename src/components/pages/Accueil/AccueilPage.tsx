@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import { useLocation, useNavigate } from "react-router"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { toast } from "sonner"
 import { getSession, signOut } from "@/lib/authApi"
 import { consumeArrivalFlag, type ArrivalFlag } from "@/logic/arrivalFlag"
 import { arrivalToastMessage } from "@/logic/arrivalToast"
+import { Toast } from "@/components/ui/Toast"
 import AccueilDeconnectePage from "@/components/pages/AccueilDeconnecte/AccueilDeconnectePage"
 import AccueilConnectePage from "@/components/pages/AccueilConnecte/AccueilConnectePage"
 
@@ -12,7 +14,6 @@ function AccueilPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const hasConsumedArrivalFlag = useRef(false)
-  const [toastMessage, setToastMessage] = useState<string | null>(null)
 
   const sessionQuery = useQuery({ queryKey: ["session"], queryFn: getSession, retry: false })
   const session = sessionQuery.data ?? null
@@ -26,7 +27,12 @@ function AccueilPage() {
     const { flag, remainingFlag } = consumeArrivalFlag(postedFlag)
 
     if (session) {
-      setToastMessage(arrivalToastMessage(flag, session.user.name))
+      const message = arrivalToastMessage(flag, session.user.name)
+      if (message) {
+        toast.custom((id) => <Toast message={message} onClose={() => toast.dismiss(id)} />, {
+          duration: Infinity,
+        })
+      }
     }
 
     navigate(location.pathname, { replace: true, state: { arrivalFlag: remainingFlag } })
@@ -44,12 +50,7 @@ function AccueilPage() {
   }
 
   return (
-    <AccueilConnectePage
-      firstName={session.user.name}
-      toastMessage={toastMessage}
-      onCloseToast={() => setToastMessage(null)}
-      onSignOut={() => signOutMutation.mutate()}
-    />
+    <AccueilConnectePage firstName={session.user.name} onSignOut={() => signOutMutation.mutate()} />
   )
 }
 

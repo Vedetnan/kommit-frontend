@@ -13,6 +13,7 @@ import { getAuthErrorMessage } from "@/logic/authErrorMessage"
 import { canSubmitSigninForm } from "@/logic/authFormActivation"
 import type { SigninFormErrorField } from "@/logic/authValidation"
 import { getSigninFormErrorFields } from "@/logic/authValidation"
+import { normalizeSigninFormValues } from "@/logic/authFormNormalization"
 import type { SigninFormValues } from "@/logic/authFormValues"
 
 const fieldErrorMessages: Record<SigninFormErrorField, string> = {
@@ -37,7 +38,7 @@ function SigninPage() {
     const fields = getSigninFormErrorFields(values)
     setErrorFields(fields)
     if (fields.length === 0) {
-      signInMutation.mutate(values)
+      signInMutation.mutate(normalizeSigninFormValues(values))
     }
   }
 

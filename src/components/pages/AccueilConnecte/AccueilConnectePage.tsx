@@ -1,22 +1,14 @@
 import { LogOut } from "lucide-react"
 import { Header } from "@/components/ui/Header"
 import { Footer } from "@/components/ui/Footer"
-import { Toast } from "@/components/ui/Toast"
 import { Button } from "@/components/ui/button"
 
 type AccueilConnectePageProps = {
   firstName: string
-  toastMessage?: string | null
-  onCloseToast?: () => void
   onSignOut: () => void
 }
 
-function AccueilConnectePage({
-  firstName,
-  toastMessage,
-  onCloseToast,
-  onSignOut,
-}: AccueilConnectePageProps) {
+function AccueilConnectePage({ firstName, onSignOut }: AccueilConnectePageProps) {
   return (
     <div className="relative flex min-h-svh w-full flex-col items-center">
       <Header
@@ -41,7 +33,6 @@ function AccueilConnectePage({
       </div>
       <div className="flex-1" />
       <Footer />
-      {toastMessage ? <Toast message={toastMessage} onClose={onCloseToast} /> : null}
     </div>
   )
 }
