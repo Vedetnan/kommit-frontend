@@ -9,18 +9,16 @@ Précondition commune à tout le fichier, sauf mention contraire : dev server la
 
 ## Points signalés (voir rapport au parent)
 
-- La route `/accueil-connecte` est **temporaire** (props figées en dur dans `App.tsx`) et
-  sera supprimée par `write-code` une fois l'accueil connecté fusionné sur `/`. Tous les
-  scénarios ci-dessous ciblent donc directement `/` dans son état final (connecté ou non
-  selon la session réelle), pas `/accueil-connecte`.
-- L'écran statique actuel de l'accueil connecté (`AccueilConnectePage.tsx`) affiche
-  « Quoi de neuf aujourd'hui, {prénom} ? », alors que le ticket (CA2) fixe
-  « Qu'as-tu fait de beau aujourd'hui, {prénom} ? ». Les scénarios ci-dessous utilisent le
-  libellé du **ticket** (source de vérité du CA). Si `write-code` reprend le libellé actuel
-  de l'écran statique sans le corriger, SM-2 échouera à l'étape de vérification du texte :
-  c'est le signal que le libellé doit être aligné sur le ticket.
-- Le même écran affiche le bouton « Se déconnecter », alors que le ticket (CA5) dit
-  « Déconnexion ». Même traitement : SM-18 utilise le libellé du ticket.
+- La route `/accueil-connecte` était temporaire ; `write-code` l'a supprimée et fusionné
+  l'accueil connecté/déconnecté sur `/` selon la session réelle. Tous les scénarios
+  ci-dessous ciblent directement `/`.
+- **Tranché** : l'écran affiche « Quoi de neuf aujourd'hui, {prénom} ? » et le bouton
+  « Se déconnecter » (texte de la maquette Figma, déjà codé), pas le texte du ticket
+  (CA2 « Qu'as-tu fait de beau aujourd'hui... », CA5 « Déconnexion »). Décision explicite :
+  un seul texte fixe pour l'instant ; un message de bienvenue tiré au hasard parmi plusieurs
+  variantes est une idée à traiter dans un ticket séparé, avec sa propre liste de variantes
+  à fournir — pas dans KOM-07. Les scénarios ci-dessous utilisent donc le libellé réellement
+  affiché.
 
 ---
 
@@ -29,7 +27,7 @@ Précondition commune à tout le fichier, sauf mention contraire : dev server la
 | CA | Inventaire | Ce qu'on vérifie | Scénario |
 |---|---|---|---|
 | CA1 | 🔴 | Visiteur non connecté : message d'accueil + boutons Se connecter / Créer un compte dans le header | SM-1 |
-| CA2 | 🔴 | Utilisateur connecté : « Qu'as-tu fait de beau aujourd'hui, {prénom} ? » | SM-2 |
+| CA2 | 🔴 | Utilisateur connecté : « Quoi de neuf aujourd'hui, {prénom} ? » | SM-2 |
 | CA15 | caduc | *(hors scope)* Lien footer vers github.com/nantedev, nouvel onglet | SM-3 (indicatif, non normatif) |
 
 ### SM-1 — Visiteur non connecté : message d'accueil et boutons du header
@@ -55,7 +53,7 @@ les boutons « Se connecter » et « Créer un compte » (aucun bouton de décon
 ### SM-2 — Utilisateur connecté : message d'accueil personnalisé
 
 > ✅ **Ce qu'on vérifie :**
-> - le titre de l'accueil affiche « Qu'as-tu fait de beau aujourd'hui, {prénom} ? » quand
+> - le titre de l'accueil affiche « Quoi de neuf aujourd'hui, {prénom} ? » quand
 >   une session est active ;
 > - le prénom vient de la vraie réponse de l'API (`SessionUser.name`) : pas calculable sans
 >   backend ni sans rendu réel.
@@ -422,20 +420,20 @@ et aucun toast n'apparaît à l'écran.
 
 | CA | Inventaire | Ce qu'on vérifie | Scénario |
 |---|---|---|---|
-| CA5 | 🔴 | Clic « Déconnexion » → session fermée, accueil repasse en non connecté, sans modale ni toast | SM-18 |
+| CA5 | 🔴 | Clic « Se déconnecter » → session fermée, accueil repasse en non connecté, sans modale ni toast | SM-18 |
 
 ### SM-18 — Déconnexion silencieuse
 
 > ✅ **Ce qu'on vérifie :**
-> - un clic sur « Déconnexion » ferme réellement la session côté backend et ramène l'accueil
->   à l'état non connecté, sans aucune modale ni toast ;
+> - un clic sur « Se déconnecter » ferme réellement la session côté backend et ramène
+>   l'accueil à l'état non connecté, sans aucune modale ni toast ;
 > - appel réel à l'API de déconnexion, rendu réel du retour à l'état non connecté :
 >   comportement de dépendance non calculable hors navigateur.
 
 Précondition : dev server + backend lancés, session active, page `/` ouverte en état
 connecté (suite directe de SM-7, SM-8, SM-15 ou SM-17).
 
-1. Cliquer sur le bouton « Déconnexion » du header.
+1. Cliquer sur le bouton « Se déconnecter » du header.
 
 Attendu : on reste sur `/`, la page repasse immédiatement en état non connecté (boutons
 « Se connecter » et « Créer un compte » réaffichés dans le header, message d'accueil
