@@ -1,6 +1,6 @@
 import { CircleCheck, X } from "lucide-react"
 
-function Toast({ message }: { message: string }) {
+function Toast({ message, onClose }: { message: string; onClose?: () => void }) {
   return (
     <div
       role="status"
@@ -10,7 +10,7 @@ function Toast({ message }: { message: string }) {
         <CircleCheck className="text-success-border size-6" />
         <p className="text-success-border text-base font-semibold">{message}</p>
       </div>
-      <button type="button" aria-label="Fermer la notification">
+      <button type="button" aria-label="Fermer la notification" onClick={onClose}>
         <X className="text-success-border size-6" />
       </button>
     </div>

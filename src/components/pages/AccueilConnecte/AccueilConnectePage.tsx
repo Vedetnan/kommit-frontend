@@ -6,15 +6,26 @@ import { Button } from "@/components/ui/button"
 
 type AccueilConnectePageProps = {
   firstName: string
-  toastMessage?: string
+  toastMessage?: string | null
+  onCloseToast?: () => void
+  onSignOut: () => void
 }
 
-function AccueilConnectePage({ firstName, toastMessage }: AccueilConnectePageProps) {
+function AccueilConnectePage({
+  firstName,
+  toastMessage,
+  onCloseToast,
+  onSignOut,
+}: AccueilConnectePageProps) {
   return (
     <div className="relative flex min-h-svh w-full flex-col items-center">
       <Header
         actions={
-          <Button variant="secondary" className="h-auto rounded-[8px] py-3 pr-3 pl-4">
+          <Button
+            variant="secondary"
+            className="h-auto rounded-[8px] py-3 pr-3 pl-4"
+            onClick={onSignOut}
+          >
             <LogOut className="size-6 text-muted-foreground" />
             Se déconnecter
           </Button>
@@ -30,7 +41,7 @@ function AccueilConnectePage({ firstName, toastMessage }: AccueilConnectePagePro
       </div>
       <div className="flex-1" />
       <Footer />
-      {toastMessage ? <Toast message={toastMessage} /> : null}
+      {toastMessage ? <Toast message={toastMessage} onClose={onCloseToast} /> : null}
     </div>
   )
 }
